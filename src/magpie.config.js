@@ -6,6 +6,6 @@ export default {
   completionUrl: 'https://...',
   contactEmail: 'amelie.rueeck@uni-tuebingen.de',
   // Either 'debug', 'directLink' or 'prolific'
-  mode: 'debug',
+  mode: 'directLink',
   language: 'en'
 };
