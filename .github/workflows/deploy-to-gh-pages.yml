@@ -13,7 +13,7 @@ jobs:
       max-parallel: 1
       matrix:
         folder:
-           ./overinformative-answers
+           ./A1-overinformative-answers
 
     runs-on: ubuntu-latest
     steps:
