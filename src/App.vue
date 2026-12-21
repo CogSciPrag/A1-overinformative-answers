@@ -1,24 +1,20 @@
-
 <template>
-  <Experiment title="Indirect Answers Experiment">
-    <InstructionScreen :title="'Welcome'">
-      This is a sample introduction screen.
-    </InstructionScreen>
+  <Experiment title="Overinformative Answers Experiment">
+    <GeneralInstructions />
 
-    <!-- Each item contributes two consecutive screens:
-         1. Context
-         2. Dialogue + comprehension question -->
-    <template v-for="trial in trials">
-      <CriticalContextScreen
-        :key="'context-' + trial.item['item number']"
-        :item="trial.item"
+    <template v-for="(scenario, scenarioIndex) in selectedScenarios">
+      <ScenarioIntroductionScreen
+        :key="`scenario-intro-${scenarioIndex}-${scenario.itemNr}`"
+        :scenario="scenario"
+        :scenario-position="scenarioIndex + 1"
       />
 
-      <CriticalResponseScreen
-        :key="'response-' + trial.item['item number']"
-        :item="trial.item"
-        :answer-condition="trial.answerCondition"
-        :trial-order="trial.trialOrder"
+      <DialogueResponseScreen
+        v-for="(trial, trialIndex) in scenario.trials"
+        :key="`trial-${scenarioIndex}-${trialIndex}-${trial.itemNr}`"
+        :trial="trial"
+        :scenario-position="scenarioIndex + 1"
+        :trial-position="trialIndex + 1"
       />
     </template>
 
@@ -28,27 +24,23 @@
 </template>
 
 <script>
-import items from './data/items.csv';
-import IntroductionScreen from './components/IntroductionScreen.vue';
-import CriticalContextScreen from './components/CriticalContextScreen.vue';
-import CriticalResponseScreen from './components/CriticalResponseScreen.vue';
-import { assignAnswerConditions } from './utils/randomization';
+import items from './data/items_new.csv'
+import GeneralInstructions from './components/GeneralInstructions.vue'
+import ScenarioIntroductionScreen from './components/ScenarioIntroductionScreen.vue'
+import DialogueResponseScreen from './components/DialogueResponseScreen.vue'
+import { buildParticipantSequence } from './utils/randomization'
 
 export default {
   name: 'App',
-
   components: {
-    IntroductionScreen,
-    CriticalContextScreen,
-    CriticalResponseScreen
+    GeneralInstructions,
+    ScenarioIntroductionScreen,
+    DialogueResponseScreen
   },
-
-  data() {
+  data () {
     return {
-      // The item order follows the CSV for now.
-      // S, SA, or NS is assigned independently for each item.
-      trials: assignAnswerConditions(items)
-    };
+      selectedScenarios: buildParticipantSequence(items)
+    }
   }
-};
+}
 </script>
