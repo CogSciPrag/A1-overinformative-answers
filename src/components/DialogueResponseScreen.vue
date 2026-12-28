@@ -1,41 +1,48 @@
 <template>
   <Screen>
     <Slide>
-      <div class="response-page">
-        <div class="dialogue-page">
-          <h2 class="dialogue-title">Dialogue</h2>
-
-          <div class="dialogue-content">
-            <p class="speaker-line">
-              <strong>You:</strong> {{ trial.question }}
-            </p>
-            <p class="speaker-line">
-              <strong>{{ trial.name }}:</strong> {{ trial.answer }}
-            </p>
-          </div>
+      <div class="dialogue-page">
+        <div class="task-area">
+          <h2>Dialogue</h2>
+          <p class="task-line">{{ trial.probe }}</p>
         </div>
 
-        <div class="probe-area">
-          <p class="probe-question">{{ trial.probe }}</p>
-          <div class="response-buttons">
-            <button type="button" class="response-button" @click="submitResponse('Yes')">
-              Yes
-            </button>
-            <button type="button" class="response-button" @click="submitResponse('No')">
-              No
-            </button>
-          </div>
+        <div class="exchange-area">
+          <p class="question-label">You:</p>
+          <p class="question-text">{{ trial.question }}</p>
+          <p class="answer-label">{{ trial.name }}:</p>
+          <p class="answer-text">{{ trial.answer }}</p>
         </div>
+
+        <!-- Feedback replaces the key reminder, so the layout never shifts. -->
+        <p
+          v-if="feedback"
+          class="feedback"
+          :class="feedback.correct ? 'is-correct' : 'is-incorrect'"
+        >
+          {{ feedback.text }}
+        </p>
+        <p v-else class="key-reminder">
+          Press F for {{ keyAllocation.f }} or J for {{ keyAllocation.j }}.
+        </p>
       </div>
     </Slide>
   </Screen>
 </template>
 
 <script>
+// How long practice feedback stays on screen, in milliseconds.
+const FEEDBACK_CORRECT_MS = 1000
+const FEEDBACK_INCORRECT_MS = 2000
+
 export default {
   name: 'DialogueResponseScreen',
   props: {
     trial: {
+      type: Object,
+      required: true
+    },
+    keyAllocation: {
       type: Object,
       required: true
     },
@@ -46,30 +53,53 @@ export default {
     trialPosition: {
       type: Number,
       required: true
+    },
+    // Practice trials show feedback after each response.
+    practice: {
+      type: Boolean,
+      default: false
     }
   },
   data () {
     return {
       responseStartTime: null,
-      responseSubmitted: false
+      responseSubmitted: false,
+      feedback: null,
+      feedbackTimer: null
     }
   },
   mounted () {
-    // Start timing when the trial screen is mounted and displayed.
+    // Start timing when the trial is mounted and displayed.
     this.responseStartTime = Date.now()
+    window.addEventListener('keydown', this.handleKeydown)
+  },
+  beforeDestroy () {
+    window.removeEventListener('keydown', this.handleKeydown)
+    clearTimeout(this.feedbackTimer)
   },
   methods: {
-    submitResponse (response) {
-      // Guard against accidental double-clicks or duplicate submissions.
+    keyFor (response) {
+      return this.keyAllocation.f === response ? 'F' : 'J'
+    },
+    handleKeydown (event) {
+      if (this.responseSubmitted || event.repeat) return
+
+      const key = String(event.key || '').toLowerCase()
+      if (key !== 'f' && key !== 'j') return
+
+      event.preventDefault()
+      this.submitResponse(this.keyAllocation[key], key)
+    },
+    submitResponse (response, key) {
       if (this.responseSubmitted) return
       this.responseSubmitted = true
 
-      // Capture the end timestamp immediately on the participant's click.
       const responseEndTime = Date.now()
       const responseStartTime = this.responseStartTime
       const responseTime = responseEndTime - responseStartTime
 
       this.$magpie.addTrialData({
+        phase: this.practice ? 'practice' : 'main',
         scenario_position: this.scenarioPosition,
         trial_position_in_scenario: this.trialPosition,
         item_nr: this.trial.itemNr,
@@ -84,83 +114,90 @@ export default {
         probe: this.trial.probe,
         correct_answer: this.trial.correctAnswer,
         response: response,
+        response_key: key.toUpperCase(),
+        yes_key: this.keyFor('Yes'),
+        no_key: this.keyFor('No'),
         response_start_time: responseStartTime,
         response_end_time: responseEndTime,
         response_time: responseTime
       })
 
-      this.$magpie.nextScreen()
+      if (this.practice) {
+        this.showFeedback(response)
+      } else {
+        this.$magpie.nextScreen()
+      }
+    },
+    showFeedback (response) {
+      const correct = response.toUpperCase() === this.trial.correctAnswer
+      const correctLabel = this.trial.correctAnswer === 'YES' ? 'Yes' : 'No'
+
+      this.feedback = {
+        correct,
+        text: correct
+          ? 'Correct!'
+          : `Incorrect. The right answer is ${correctLabel}.`
+      }
+      this.feedbackTimer = setTimeout(
+        () => this.$magpie.nextScreen(),
+        correct ? FEEDBACK_CORRECT_MS : FEEDBACK_INCORRECT_MS
+      )
     }
   }
 }
 </script>
 
 <style scoped>
-.response-page {
-  width: 100%;
-  min-height: 70vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-  padding: 1.5rem 1rem;
-  text-align: center;
+/* Fonts, heading style and base text size are inherited from magpie. */
+.task-area,
+.question-label,
+.question-text,
+.key-reminder {
+  color: rgba(0, 0, 0, 0.6);
 }
 
-.dialogue-page {
-  width: 100%;
-  max-width: 760px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  text-align: center;
-  padding: 0.5rem 1rem 1rem;
-  box-sizing: border-box;
+.task-area {
+  padding-bottom: 20px;
 }
 
-.dialogue-title {
-  margin: 0 0 2rem;
-  font-size: 1.6rem;
-  font-weight: 600;
-}
-
-.dialogue-content {
-  font-size: 1.2rem;
-  line-height: 1.8;
-}
-
-.speaker-line {
-  margin: 0 0 1.1rem;
-}
-
-.speaker-line:last-child {
-  margin-bottom: 0;
-}
-
-.probe-area {
-  margin-top: 1.5rem;
-  width: 100%;
-}
-
-.probe-question {
-  margin: 0 0 1rem;
-  font-size: 1.15rem;
-  line-height: 1.5;
-}
-
-.response-buttons {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.response-button {
-  min-width: 90px;
+.task-line {
   margin: 0;
-  padding: 0.7rem 1.25rem;
-  font-size: 1rem;
-  cursor: pointer;
+}
+
+.exchange-area {
+  padding: 20px 0;
+  border-top: 1px solid #ddd;
+  border-bottom: 1px solid #ddd;
+}
+
+.question-label,
+.answer-label {
+  margin: 0;
+  font-weight: 700;
+}
+
+.question-text {
+  margin: 0 0 20px;
+}
+
+.answer-text {
+  margin: 0;
+}
+
+.key-reminder,
+.feedback {
+  margin: 20px 0 0;
+}
+
+.feedback {
+  font-weight: 700;
+}
+
+.is-correct {
+  color: #2e7d32;
+}
+
+.is-incorrect {
+  color: #c62828;
 }
 </style>

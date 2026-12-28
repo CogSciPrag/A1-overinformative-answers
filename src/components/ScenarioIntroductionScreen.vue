@@ -1,7 +1,10 @@
 <template>
   <Screen>
     <Slide>
-      <h2>Scenario {{ scenarioPosition }}: {{ scenario.scenarioTitle }}</h2>
+      <h2>
+        {{ practice ? 'Practice scenario' : `Scenario ${scenarioPosition}` }}:
+        {{ scenario.scenarioTitle }}
+      </h2>
       <p>{{ scenario.scenarioText }}</p>
       <button @click="$magpie.nextScreen()">Continue</button>
     </Slide>
@@ -19,6 +22,10 @@ export default {
     scenarioPosition: {
       type: Number,
       required: true
+    },
+    practice: {
+      type: Boolean,
+      default: false
     }
   }
 }

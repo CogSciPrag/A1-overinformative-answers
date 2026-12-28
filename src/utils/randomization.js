@@ -1,4 +1,4 @@
-const shuffle = (array) => {
+export const shuffle = (array) => {
   const result = array.slice()
 
   // Fisher-Yates shuffle: returns a shuffled copy and leaves the input intact.
@@ -10,7 +10,7 @@ const shuffle = (array) => {
   return result
 }
 
-const normalise = (value) => String(value == null ? '' : value).trim()
+export const normalise = (value) => String(value == null ? '' : value).trim()
 
 const toTrial = (row) => ({
   itemNr: normalise(row['Item nr']),
@@ -49,6 +49,10 @@ const groupRowsIntoScenarios = (rows) => {
   return Array.from(groups.values())
 }
 
+// Number of scenarios in the main experiment (excluding practice).
+const CRITICAL_COUNT = 4
+const FILLER_COUNT = 3
+
 export const buildParticipantSequence = (rows) => {
   const scenarios = groupRowsIntoScenarios(rows)
 
@@ -59,22 +63,40 @@ export const buildParticipantSequence = (rows) => {
     (scenario) => scenario.criticalOrFiller.toLowerCase() === 'filler'
   )
 
-  if (criticalScenarios.length < 2 || fillerScenarios.length < 1) {
+  // One additional filler scenario is used for the practice round.
+  if (
+    criticalScenarios.length < CRITICAL_COUNT ||
+    fillerScenarios.length < FILLER_COUNT + 1
+  ) {
     throw new Error(
-      'The item file must contain at least two critical scenarios and one filler scenario.'
+      `The item file must contain at least ${CRITICAL_COUNT} critical and ${
+        FILLER_COUNT + 1
+      } filler scenarios.`
     )
   }
 
-  const selectedCritical = shuffle(criticalScenarios).slice(0, 2)
-  const selectedFiller = shuffle(fillerScenarios)[0]
+  // Every row/condition in a selected scenario is presented once,
+  // in a newly randomised order for each participant.
+  const withShuffledTrials = (scenario) => ({
+    ...scenario,
+    trials: shuffle(scenario.trials)
+  })
 
-  // Fixed category order: critical, filler, critical.
-  return [selectedCritical[0], selectedFiller, selectedCritical[1]].map(
-    (scenario) => ({
-      ...scenario,
-      // Every row/condition in a selected scenario is presented once,
-      // in a newly randomised order for each participant.
-      trials: shuffle(scenario.trials)
-    })
+  // Shuffling randomises which scenarios are used and in which position.
+  const critical = shuffle(criticalScenarios).slice(0, CRITICAL_COUNT)
+  const [practice, ...fillers] = shuffle(fillerScenarios).slice(
+    0,
+    FILLER_COUNT + 1
   )
+
+  // Strict alternation (C F C F C F C), so that critical scenarios are
+  // never adjacent.
+  const main = critical.flatMap((scenario, i) =>
+    i < fillers.length ? [scenario, fillers[i]] : [scenario]
+  )
+
+  return {
+    practice: withShuffledTrials(practice),
+    main: main.map(withShuffledTrials)
+  }
 }

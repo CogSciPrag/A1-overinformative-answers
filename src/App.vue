@@ -1,8 +1,30 @@
 <template>
   <Experiment title="Overinformative Answers Experiment">
-    <GeneralInstructions />
+    <GeneralInstructions :key-allocation="keyAllocation" />
 
-    <template v-for="(scenario, scenarioIndex) in selectedScenarios">
+    <!-- Practice round: one filler scenario, with feedback -->
+    <PracticeIntroductionScreen :key-allocation="keyAllocation" />
+
+    <ScenarioIntroductionScreen
+      :scenario="sequence.practice"
+      :scenario-position="0"
+      practice
+    />
+
+    <DialogueResponseScreen
+      v-for="(trial, trialIndex) in sequence.practice.trials"
+      :key="`practice-${trialIndex}-${trial.itemNr}`"
+      :trial="trial"
+      :key-allocation="keyAllocation"
+      :scenario-position="0"
+      :trial-position="trialIndex + 1"
+      practice
+    />
+
+    <!-- Main experiment: critical and filler scenarios alternate, no feedback -->
+    <MainIntroductionScreen :key-allocation="keyAllocation" />
+
+    <template v-for="(scenario, scenarioIndex) in sequence.main">
       <ScenarioIntroductionScreen
         :key="`scenario-intro-${scenarioIndex}-${scenario.itemNr}`"
         :scenario="scenario"
@@ -13,10 +35,27 @@
         v-for="(trial, trialIndex) in scenario.trials"
         :key="`trial-${scenarioIndex}-${trialIndex}-${trial.itemNr}`"
         :trial="trial"
+        :key-allocation="keyAllocation"
         :scenario-position="scenarioIndex + 1"
         :trial-position="trialIndex + 1"
       />
     </template>
+
+    <!-- Distractor task between the scenarios and the quiz -->
+    <DistractorIntroductionScreen />
+    <DistractorBoxesScreen :distractor="distractor" />
+    <DistractorGiraffesScreen :distractor="distractor" />
+
+    <!-- General knowledge quiz -->
+    <QuizIntroductionScreen :key-allocation="keyAllocation" />
+
+    <QuizQuestionScreen
+      v-for="(question, questionIndex) in quiz"
+      :key="`quiz-${question.quizNr}`"
+      :question="question"
+      :key-allocation="keyAllocation"
+      :quiz-position="questionIndex + 1"
+    />
 
     <DebugResultsScreen />
     <SubmitResultsScreen />
@@ -25,21 +64,50 @@
 
 <script>
 import items from './data/items_new.csv'
+import quizRows from './data/quiz.csv'
+import distractor from './data/distractor'
 import GeneralInstructions from './components/GeneralInstructions.vue'
 import ScenarioIntroductionScreen from './components/ScenarioIntroductionScreen.vue'
+import PracticeIntroductionScreen from './components/PracticeIntroductionScreen.vue'
+import MainIntroductionScreen from './components/MainIntroductionScreen.vue'
 import DialogueResponseScreen from './components/DialogueResponseScreen.vue'
+import DistractorIntroductionScreen from './components/DistractorIntroductionScreen.vue'
+import DistractorBoxesScreen from './components/DistractorBoxesScreen.vue'
+import DistractorGiraffesScreen from './components/DistractorGiraffesScreen.vue'
+import QuizIntroductionScreen from './components/QuizIntroductionScreen.vue'
+import QuizQuestionScreen from './components/QuizQuestionScreen.vue'
 import { buildParticipantSequence } from './utils/randomization'
+import { buildQuiz } from './utils/quiz'
+
+const makeKeyAllocation = () => {
+  // Randomise the Yes/No mapping once per participant, not on each trial.
+  return Math.random() < 0.5
+    ? { f: 'Yes', j: 'No' }
+    : { f: 'No', j: 'Yes' }
+}
 
 export default {
   name: 'App',
   components: {
     GeneralInstructions,
+    PracticeIntroductionScreen,
+    MainIntroductionScreen,
     ScenarioIntroductionScreen,
-    DialogueResponseScreen
+    DialogueResponseScreen,
+    DistractorIntroductionScreen,
+    DistractorBoxesScreen,
+    DistractorGiraffesScreen,
+    QuizIntroductionScreen,
+    QuizQuestionScreen
   },
   data () {
+    const sequence = buildParticipantSequence(items)
+
     return {
-      selectedScenarios: buildParticipantSequence(items)
+      sequence,
+      distractor,
+      quiz: buildQuiz(quizRows, sequence.main),
+      keyAllocation: makeKeyAllocation()
     }
   }
 }
