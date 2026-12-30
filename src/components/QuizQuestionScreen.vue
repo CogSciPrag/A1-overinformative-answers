@@ -68,6 +68,8 @@ export default {
         tested_word: this.question.testedWord,
         // For facts: the item and condition the fact comes from.
         item_nr: this.question.itemNr,
+        // SEEN or UNSEEN for facts, NA for general questions.
+        item_seen: this.question.itemSeen,
         condition: this.question.condition,
         question: this.question.question,
         correct_answer: this.question.correctAnswer,

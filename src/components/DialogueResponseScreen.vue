@@ -2,17 +2,14 @@
   <Screen>
     <Slide>
       <div class="dialogue-page">
-        <div class="task-area">
-          <h2>Dialogue</h2>
-          <p class="task-line">{{ trial.probe }}</p>
-        </div>
+        <p class="question-text">
+          <strong>You:</strong> {{ trial.question }}
+        </p>
+        <p class="answer-text">
+          <strong>{{ trial.name }}:</strong> {{ trial.answer }}
+        </p>
 
-        <div class="exchange-area">
-          <p class="question-label">You:</p>
-          <p class="question-text">{{ trial.question }}</p>
-          <p class="answer-label">{{ trial.name }}:</p>
-          <p class="answer-text">{{ trial.answer }}</p>
-        </div>
+        <p class="task-question">{{ trial.probe }}</p>
 
         <!-- Feedback replaces the key reminder, so the layout never shifts. -->
         <p
@@ -53,6 +50,22 @@ export default {
     trialPosition: {
       type: Number,
       required: true
+    },
+    // The participant's scenario order, e.g. FFFCCFCC (first F = practice).
+    scenarioOrder: {
+      type: String,
+      required: true
+    },
+    // Type of the scenario before this one: critical, filler, or NA.
+    previousType: {
+      type: String,
+      default: 'NA'
+    },
+    // For main fillers: pair_first, pair_second (its yes/no question is
+    // repeated) or single. NA for practice and critical scenarios.
+    fillerRole: {
+      type: String,
+      default: 'NA'
     },
     // Practice trials show feedback after each response.
     practice: {
@@ -100,7 +113,10 @@ export default {
 
       this.$magpie.addTrialData({
         phase: this.practice ? 'practice' : 'main',
+        scenario_order: this.scenarioOrder,
         scenario_position: this.scenarioPosition,
+        previous_scenario_type: this.previousType,
+        filler_role: this.fillerRole,
         trial_position_in_scenario: this.trialPosition,
         item_nr: this.trial.itemNr,
         critical_or_filler: this.trial.criticalOrFiller,
@@ -148,45 +164,33 @@ export default {
 </script>
 
 <style scoped>
-/* Fonts, heading style and base text size are inherited from magpie. */
-.task-area,
-.question-label,
+/* Fonts and base text size are inherited from magpie. Everything that repeats
+   within a scenario is grey, so that the other person's answer stands out. */
+.dialogue-page {
+  padding-top: 60px;
+}
+
+.dialogue-page p {
+  margin: 0;
+}
+
 .question-text,
+.task-question,
 .key-reminder {
   color: rgba(0, 0, 0, 0.6);
 }
 
-.task-area {
-  padding-bottom: 20px;
+.dialogue-page .answer-text {
+  margin-top: 15px;
 }
 
-.task-line {
-  margin: 0;
+.dialogue-page .task-question {
+  margin-top: 60px;
 }
 
-.exchange-area {
-  padding: 20px 0;
-  border-top: 1px solid #ddd;
-  border-bottom: 1px solid #ddd;
-}
-
-.question-label,
-.answer-label {
-  margin: 0;
-  font-weight: 700;
-}
-
-.question-text {
-  margin: 0 0 20px;
-}
-
-.answer-text {
-  margin: 0;
-}
-
-.key-reminder,
-.feedback {
-  margin: 20px 0 0;
+.dialogue-page .key-reminder,
+.dialogue-page .feedback {
+  margin-top: 15px;
 }
 
 .feedback {

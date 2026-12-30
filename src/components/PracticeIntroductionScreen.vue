@@ -5,7 +5,7 @@
       responding with the F and J keys.
     </p>
     <p>
-      On each trial, answer the question at the top of the screen based on
+      On each slide, answer the yes/no question below the conversation, based on
       what the other person says. After each response, you will see whether it
       was correct.
     </p>

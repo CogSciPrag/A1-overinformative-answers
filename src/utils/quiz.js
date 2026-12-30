@@ -24,39 +24,38 @@ const longestRun = (questions) => {
   return longest
 }
 
-// Selects the facts from the critical scenarios this participant saw, plus
-// general knowledge questions, so that Yes and No are equally frequent.
+const hasNeighboursFromSameItem = (questions) =>
+  questions.some(
+    (q, i) => i > 0 && q.itemNr !== '' && q.itemNr === questions[i - 1].itemNr
+  )
+
+// Every participant gets all questions in the quiz file. Facts are marked as
+// SEEN if their item was one of this participant's scenarios, else UNSEEN.
 export const buildQuiz = (rows, scenarios) => {
-  const questions = rows.map(toQuestion)
   const seenItems = scenarios
     .filter((s) => s.criticalOrFiller.toLowerCase() === 'critical')
     .map((s) => s.itemNr)
 
-  const general = (answer) =>
-    shuffle(
-      questions.filter(
-        (q) => q.type === 'general' && q.correctAnswer === answer
-      )
-    )
-
-  const facts = questions.filter(
-    (q) => q.type === 'fact' && seenItems.includes(q.itemNr)
-  )
-  const yes = [...facts, ...general('YES')]
-  const no = general('NO').slice(0, yes.length)
-
-  if (no.length < yes.length) {
-    throw new Error(
-      `The quiz file needs at least ${yes.length} general questions with the answer NO.`
-    )
+  const seenStatus = (q) => {
+    if (q.type !== 'fact') return 'NA'
+    return seenItems.includes(q.itemNr) ? 'SEEN' : 'UNSEEN'
   }
 
-  // Reshuffle until no answer is correct too many times in a row, and the
-  // quiz starts with a general question as a warm-up.
+  const questions = rows
+    .map(toQuestion)
+    .map((q) => ({ ...q, itemSeen: seenStatus(q) }))
+
+  // Reshuffle until no answer is correct too many times in a row, no two
+  // facts from the same item follow each other, and the quiz starts with a
+  // general question as a warm-up.
   let quiz
   do {
-    quiz = shuffle([...yes, ...no])
-  } while (longestRun(quiz) > MAX_SAME_ANSWER || quiz[0].type !== 'general')
+    quiz = shuffle(questions)
+  } while (
+    quiz[0].type !== 'general' ||
+    longestRun(quiz) > MAX_SAME_ANSWER ||
+    hasNeighboursFromSameItem(quiz)
+  )
 
   return quiz
 }

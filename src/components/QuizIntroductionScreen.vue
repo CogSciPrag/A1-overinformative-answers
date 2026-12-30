@@ -10,8 +10,8 @@
       in the scenarios. You will not see whether your response was correct.
     </p>
     <p>
-      Please respond as quickly as you can and follow your intuition. If you
-      are not sure, go with your first impression.
+      Please respond as quickly as you can and follow your intuition.
+      <strong>If you are unsure, press No rather than guessing.</strong>
     </p>
     <p>
       Remember: press <strong>F</strong> for

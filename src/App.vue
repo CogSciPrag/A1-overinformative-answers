@@ -2,7 +2,7 @@
   <Experiment title="Overinformative Answers Experiment">
     <GeneralInstructions :key-allocation="keyAllocation" />
 
-    <!-- Practice round: one filler scenario, with feedback -->
+    <!-- Practice round: the same filler scenario for everyone, with feedback -->
     <PracticeIntroductionScreen :key-allocation="keyAllocation" />
 
     <ScenarioIntroductionScreen
@@ -18,10 +18,11 @@
       :key-allocation="keyAllocation"
       :scenario-position="0"
       :trial-position="trialIndex + 1"
+      :scenario-order="sequence.order"
       practice
     />
 
-    <!-- Main experiment: critical and filler scenarios alternate, no feedback -->
+    <!-- Main experiment: order from data/orders.js, no feedback -->
     <MainIntroductionScreen :key-allocation="keyAllocation" />
 
     <template v-for="(scenario, scenarioIndex) in sequence.main">
@@ -38,6 +39,9 @@
         :key-allocation="keyAllocation"
         :scenario-position="scenarioIndex + 1"
         :trial-position="trialIndex + 1"
+        :scenario-order="sequence.order"
+        :previous-type="scenario.previousType"
+        :filler-role="scenario.fillerRole"
       />
     </template>
 

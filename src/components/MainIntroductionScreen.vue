@@ -5,9 +5,9 @@
       about to start.
     </p>
     <p>
-      You will now read seven more scenarios. The question at the top can
-      change from one scenario to the next, so check it at the start of each
-      one. You will no longer see whether your response was correct.
+      You will now read more scenarios. The yes/no question can change from one
+      scenario to the next, so check it at the start of each one. You will no
+      longer see whether your response was correct.
     </p>
     <p>
       Please respond as quickly as you can and follow your intuition. Don't

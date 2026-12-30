@@ -1,24 +1,34 @@
 <template>
   <InstructionScreen :title="'Instructions'">
     <p>
-      Thank you for participating in this study. In this experiment, you will
-      read eight short scenarios and answer questions about a series of
-      conversations in each scenario.
+      Thank you for taking part in this study! In this experiment, you will
+      read some short scenarios and will be asked to answer some questions
+      about each of them.
     </p>
+    <p>Each scenario works like this:</p>
+    <ol>
+      <li>
+        You read a short description of your role and the situation.
+      </li>
+      <li>
+        You ask six people the <strong>same question</strong>, one at a time.
+      </li>
+      <li>
+        After each reply, you answer the <strong>same yes/no question</strong>.
+      </li>
+    </ol>
     <p>
-      On each trial, the question you asked and the task question will appear
-      in grey at the top. The other person's answer will appear below in
-      darker text. Answer the task question based on what the person said.
+      <strong>Only the replies change</strong> (shown in dark text), so focus
+      on those. <strong>Respond as quickly and accurately as possible.</strong>
     </p>
     <p>
       Press <strong>F</strong> for <strong>{{ keyAllocation.f }}</strong> and
-      <strong>J</strong> for <strong>{{ keyAllocation.j }}</strong>. This key mapping
-      will stay the same throughout the experiment.
+      <strong>J</strong> for <strong>{{ keyAllocation.j }}</strong>. This key
+      mapping will stay the same throughout the experiment.
     </p>
     <p>
-      Please respond as quickly and accurately as possible. Try to keep your
-      fingers on the F and J keys so that you can respond without using the
-      mouse.
+      Try to keep your fingers on the F and J keys so that you can respond
+      without using the mouse.
     </p>
   </InstructionScreen>
 </template>
