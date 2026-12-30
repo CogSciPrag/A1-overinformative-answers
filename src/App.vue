@@ -46,9 +46,10 @@
     </template>
 
     <!-- Distractor task between the scenarios and the quiz -->
-    <DistractorIntroductionScreen />
-    <DistractorBoxesScreen :distractor="distractor" />
-    <DistractorGiraffesScreen :distractor="distractor" />
+    <DistractorIntroductionScreen :distractor="distractor" />
+    <DistractorChoiceScreen key="wug" :trial="distractor.wugTrial" />
+    <DistractorBoxesScreen :sentence="distractor.boxSentence" />
+    <DistractorChoiceScreen key="giraffes" :trial="distractor.giraffeTrial" />
 
     <!-- General knowledge quiz -->
     <QuizIntroductionScreen :key-allocation="keyAllocation" />
@@ -69,7 +70,7 @@
 <script>
 import items from './data/items_new.csv'
 import quizRows from './data/quiz.csv'
-import distractor from './data/distractor'
+import { buildDistractor } from './data/distractor'
 import GeneralInstructions from './components/GeneralInstructions.vue'
 import ScenarioIntroductionScreen from './components/ScenarioIntroductionScreen.vue'
 import PracticeIntroductionScreen from './components/PracticeIntroductionScreen.vue'
@@ -77,7 +78,7 @@ import MainIntroductionScreen from './components/MainIntroductionScreen.vue'
 import DialogueResponseScreen from './components/DialogueResponseScreen.vue'
 import DistractorIntroductionScreen from './components/DistractorIntroductionScreen.vue'
 import DistractorBoxesScreen from './components/DistractorBoxesScreen.vue'
-import DistractorGiraffesScreen from './components/DistractorGiraffesScreen.vue'
+import DistractorChoiceScreen from './components/DistractorChoiceScreen.vue'
 import QuizIntroductionScreen from './components/QuizIntroductionScreen.vue'
 import QuizQuestionScreen from './components/QuizQuestionScreen.vue'
 import { buildParticipantSequence } from './utils/randomization'
@@ -100,7 +101,7 @@ export default {
     DialogueResponseScreen,
     DistractorIntroductionScreen,
     DistractorBoxesScreen,
-    DistractorGiraffesScreen,
+    DistractorChoiceScreen,
     QuizIntroductionScreen,
     QuizQuestionScreen
   },
@@ -109,7 +110,7 @@ export default {
 
     return {
       sequence,
-      distractor,
+      distractor: buildDistractor(),
       quiz: buildQuiz(quizRows, sequence.main),
       keyAllocation: makeKeyAllocation()
     }

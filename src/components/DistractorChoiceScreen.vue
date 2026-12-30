@@ -1,45 +1,35 @@
 <template>
   <Screen>
     <Slide>
-      <div class="giraffes">
+      <div class="options">
         <button
-          v-for="giraffe in giraffes"
-          :key="giraffe.object"
+          v-for="option in trial.options"
+          :key="option.response"
           type="button"
-          class="giraffe"
-          @click="submitResponse(giraffe)"
+          class="option"
+          @click="submitResponse(option.response)"
         >
-          <img :src="giraffe.image" :alt="giraffe.alt" />
+          <img :src="option.image" :alt="option.alt" />
         </button>
       </div>
-      <p>“{{ distractor.question }}”</p>
-      <p class="click-reminder">Click on one of the giraffes.</p>
+      <p>“{{ trial.text }}”</p>
+      <p class="click-reminder">{{ trial.hint }}</p>
     </Slide>
   </Screen>
 </template>
 
 <script>
-import giraffeUmbrella from '../data/images/giraffe_umbrella.png'
-import giraffeBall from '../data/images/giraffe_ball.png'
-
 export default {
-  name: 'DistractorGiraffesScreen',
+  name: 'DistractorChoiceScreen',
   props: {
-    distractor: {
+    // One of the picture trials in data/distractor.js.
+    trial: {
       type: Object,
       required: true
     }
   },
   data () {
     return {
-      giraffes: [
-        {
-          object: 'umbrella',
-          image: giraffeUmbrella,
-          alt: 'Giraffe with an umbrella'
-        },
-        { object: 'ball', image: giraffeBall, alt: 'Giraffe with a ball' }
-      ],
       responseStartTime: null,
       responseSubmitted: false
     }
@@ -48,7 +38,7 @@ export default {
     this.responseStartTime = Date.now()
   },
   methods: {
-    submitResponse (giraffe) {
+    submitResponse (response) {
       if (this.responseSubmitted) return
       this.responseSubmitted = true
 
@@ -57,10 +47,12 @@ export default {
       // Columns shared with the other trials have the same names there.
       this.$magpie.addTrialData({
         phase: 'distractor',
-        condition: this.distractor.condition,
-        setup: this.distractor.boxSentence,
-        question: this.distractor.question,
-        response: giraffe.object,
+        distractor_trial: this.trial.name,
+        condition: this.trial.condition || 'NA',
+        setup: this.trial.setup || 'NA',
+        question: this.trial.text,
+        correct_answer: this.trial.correctAnswer || 'NA',
+        response: response,
         response_start_time: this.responseStartTime,
         response_end_time: responseEndTime,
         response_time: responseEndTime - this.responseStartTime
@@ -73,14 +65,14 @@ export default {
 </script>
 
 <style scoped>
-.giraffes {
+.options {
   display: flex;
   justify-content: center;
   gap: 40px;
 }
 
 /* Undo magpie's default button style: the picture itself is the button. */
-.giraffe {
+.option {
   margin: 0;
   padding: 10px;
   border: 2px solid transparent;
@@ -89,13 +81,13 @@ export default {
   cursor: pointer;
 }
 
-.giraffe:hover,
-.giraffe:focus-visible {
+.option:hover,
+.option:focus-visible {
   border-color: #5187ba;
   background: none;
 }
 
-.giraffe img {
+.option img {
   display: block;
   height: 340px;
 }

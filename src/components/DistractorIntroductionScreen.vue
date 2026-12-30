@@ -10,20 +10,37 @@
     </p>
     <img
       class="example-image"
-      src="../data/images/training_1.png"
-      alt="An apple on the left and a spiky fruit on the right"
+      src="../data/images/training_2.jpg"
+      alt="A car on the left and an unfamiliar object on the right"
     />
-    <p class="example-text">“Look, there’s an APPLE and there’s a WUG!”</p>
+    <p class="example-text">“Look, there’s a CAR and there’s a DAX!”</p>
     <p>
-      Read each text carefully. At the end, you will be asked to choose one of
-      the pictures by clicking on it with your mouse.
+      Read each text carefully. When you are asked to choose a picture, click
+      on it with your mouse.
     </p>
   </InstructionScreen>
 </template>
 
 <script>
 export default {
-  name: 'DistractorIntroductionScreen'
+  name: 'DistractorIntroductionScreen',
+  props: {
+    distractor: {
+      type: Object,
+      required: true
+    }
+  },
+  mounted () {
+    // Load the pictures of the choice screens now, so that loading time does
+    // not count towards the response times there.
+    this.preloaded = [this.distractor.wugTrial, this.distractor.giraffeTrial]
+      .flatMap((trial) => trial.options)
+      .map((option) => {
+        const image = new Image()
+        image.src = option.image
+        return image
+      })
+  }
 }
 </script>
 
