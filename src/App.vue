@@ -62,8 +62,11 @@
       :quiz-position="questionIndex + 1"
     />
 
-    <DebugResultsScreen />
-    <SubmitResultsScreen />
+    <!-- Magpie's questionnaire: age, gender, education, languages, comments -->
+    <PostTestScreen />
+
+    <!-- Saves the data and thanks the participant -->
+    <ThankYouScreen />
   </Experiment>
 </template>
 
@@ -81,6 +84,7 @@ import DistractorBoxesScreen from './components/DistractorBoxesScreen.vue'
 import DistractorChoiceScreen from './components/DistractorChoiceScreen.vue'
 import QuizIntroductionScreen from './components/QuizIntroductionScreen.vue'
 import QuizQuestionScreen from './components/QuizQuestionScreen.vue'
+import ThankYouScreen from './components/ThankYouScreen.vue'
 import { buildParticipantSequence } from './utils/randomization'
 import { buildQuiz } from './utils/quiz'
 
@@ -103,7 +107,8 @@ export default {
     DistractorBoxesScreen,
     DistractorChoiceScreen,
     QuizIntroductionScreen,
-    QuizQuestionScreen
+    QuizQuestionScreen,
+    ThankYouScreen
   },
   data () {
     const sequence = buildParticipantSequence(items)

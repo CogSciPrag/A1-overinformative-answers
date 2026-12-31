@@ -11,7 +11,7 @@
         You read a short description of your role and the situation.
       </li>
       <li>
-        You ask six people the <strong>same question</strong>, one at a time.
+        You ask eight people the <strong>same question</strong>, one at a time.
       </li>
       <li>
         After each reply, you answer the <strong>same yes/no question</strong>.

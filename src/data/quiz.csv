@@ -1,26 +1,26 @@
 ﻿Quiz nr;Type;Item nr;Condition;Tested word;Question;Correct answer (YES/NO)
 1;fact;1;OI-F;Paris;Is Paris in France?;YES
 2;fact;1;OI-F;Rome;Is Rome in Italy?;YES
-3;fact;1;OI-U;Lyon;Is Lyon in France?;YES
-4;fact;1;OI-U;Turin;Is Turin in Italy?;YES
-5;fact;2;OI-F;knee;Is the knee part of the leg?;YES
+3;fact;1;OI-U;Ghent;Is Ghent in Belgium?;YES
+4;fact;1;OI-U;Krakow;Is Krakow in Poland?;YES
+5;fact;2;OI-F;wrist;Is the wrist part of the arm?;YES
 6;fact;2;OI-U;shin;Is the shin part of the leg?;YES
 7;fact;3;OI-F;Thanksgiving;Is Thanksgiving on a Thursday?;YES
-8;fact;3;OI-U;Labor Day;Is Labor Day on a Monday?;YES
+8;fact;3;OI-U;Mardi Gras;Is Mardi Gras on a Tuesday?;YES
 9;fact;4;OI-F;poodle;Is a poodle a dog?;YES
-10;fact;4;OI-U;mastiff;Is a mastiff a dog?;YES
-11;fact;5;OI-F;lobster;Is lobster a shellfish?;YES
+10;fact;4;OI-U;Burmese;Is a Burmese a cat?;YES
+11;fact;5;OI-F;cheddar;Is cheddar a dairy product?;YES
 12;fact;5;OI-U;crayfish;Is crayfish a shellfish?;YES
-13;fact;6;OI-F;Harley;Is a Harley a motorcycle?;YES
+13;fact;6;OI-F;Prius;Is a Prius a car?;YES
 14;fact;6;OI-U;Ducati;Is a Ducati a motorcycle?;YES
 15;fact;7;OI-F;trumpet;Is the trumpet a brass instrument?;YES
-16;fact;7;OI-U;cornet;Is the cornet a brass instrument?;YES
+16;fact;7;OI-U;marimba;Is the marimba a percussion instrument?;YES
 17;fact;8;OI-F;quarterback;Is quarterback a football position?;YES
-18;fact;8;OI-U;cornerback;Is cornerback a football position?;YES
+18;fact;8;OI-U;libero;Is libero a volleyball position?;YES
 19;fact;9;OI-F;bacon;Is bacon pork?;YES
-20;fact;9;OI-U;pancetta;Is pancetta pork?;YES
+20;fact;9;OI-U;venison;Is venison deer meat?;YES
 21;fact;10;OI-F;Seattle;Is Seattle in Washington State?;YES
-22;fact;10;OI-U;Tacoma;Is Tacoma in Washington State?;YES
+22;fact;10;OI-U;Topeka;Is Topeka in Kansas?;YES
 23;general;;;London;Is London in England?;YES
 24;general;;;rose;Is a rose a flower?;YES
 25;general;;;fire;Is fire hot?;YES
@@ -38,10 +38,10 @@
 37;general;;;Miami;Is Miami in Washington State?;NO
 38;general;;;ice;Is ice hot?;NO
 39;general;;;spoon;Is a spoon an animal?;NO
-40;general;;;Saturday;Is Saturday a month?;NO
-41;general;;;Berlin;Is Berlin in Italy?;NO
-42;general;;;ear;Is the ear part of the leg?;NO
-43;general;;;parrot;Is a parrot a dog?;NO
-44;general;;;train;Is a train a motorcycle?;NO
-45;general;;;guitar;Is the guitar a brass instrument?;NO
-46;general;;;Boston;Is Boston in Washington State?;NO
+40;general;;;Friday;Is Friday a month?;NO
+41;general;;;New York;Is New York in Poland?;NO
+42;general;;;ear;Is the ear part of the arm?;NO
+43;general;;;parrot;Is a parrot a cat?;NO
+44;general;;;boat;Is a boat a car?;NO
+45;general;;;guitar;Is the guitar a percussion instrument?;NO
+46;general;;;Boston;Is Boston in Kansas?;NO
