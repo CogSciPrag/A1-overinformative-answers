@@ -4,7 +4,7 @@
 3;fact;1;OI-U;Ghent;Is Ghent in Belgium?;YES
 4;fact;1;OI-U;Krakow;Is Krakow in Poland?;YES
 5;fact;2;OI-F;wrist;Is the wrist part of the arm?;YES
-6;fact;2;OI-U;shin;Is the shin part of the leg?;YES
+6;fact;2;OI-U;triceps;Is the triceps part of the arm?;YES
 7;fact;3;OI-F;Thanksgiving;Is Thanksgiving on a Thursday?;YES
 8;fact;3;OI-U;Mardi Gras;Is Mardi Gras on a Tuesday?;YES
 9;fact;4;OI-F;poodle;Is a poodle a dog?;YES
@@ -21,27 +21,29 @@
 20;fact;9;OI-U;venison;Is venison deer meat?;YES
 21;fact;10;OI-F;Seattle;Is Seattle in Washington State?;YES
 22;fact;10;OI-U;Topeka;Is Topeka in Kansas?;YES
-23;general;;;London;Is London in England?;YES
-24;general;;;rose;Is a rose a flower?;YES
-25;general;;;fire;Is fire hot?;YES
-26;general;;;hammer;Is a hammer a tool?;YES
-27;general;;;Tokyo;Is Tokyo in France?;NO
-28;general;;;Cairo;Is Cairo in Italy?;NO
-29;general;;;elbow;Is the elbow part of the leg?;NO
-30;general;;;Halloween;Is Halloween in April?;NO
-31;general;;;goldfish;Is a goldfish a dog?;NO
-32;general;;;bread;Is bread a shellfish?;NO
-33;general;;;bus;Is a bus a motorcycle?;NO
-34;general;;;violin;Is the violin a brass instrument?;NO
-35;general;;;pitcher;Is pitcher a football position?;NO
-36;general;;;salmon;Is salmon pork?;NO
-37;general;;;Miami;Is Miami in Washington State?;NO
-38;general;;;ice;Is ice hot?;NO
-39;general;;;spoon;Is a spoon an animal?;NO
-40;general;;;Friday;Is Friday a month?;NO
-41;general;;;New York;Is New York in Poland?;NO
-42;general;;;ear;Is the ear part of the arm?;NO
-43;general;;;parrot;Is a parrot a cat?;NO
-44;general;;;boat;Is a boat a car?;NO
-45;general;;;guitar;Is the guitar a percussion instrument?;NO
-46;general;;;Boston;Is Boston in Kansas?;NO
+23;general;;;rose;Is a rose a flower?;YES
+24;general;;;hammer;Is a hammer a tool?;YES
+25;general;;;Tokyo;Is Tokyo in France?;NO
+26;general;;;Cairo;Is Cairo in Italy?;NO
+27;general;;;nose;Is the nose part of the arm?;NO
+28;general;;;Halloween;Is Halloween in April?;NO
+29;general;;;goldfish;Is a goldfish a dog?;NO
+30;general;;;bread;Is bread a shellfish?;NO
+31;general;;;bus;Is a bus a motorcycle?;NO
+32;general;;;violin;Is the violin a brass instrument?;NO
+33;general;;;pitcher;Is pitcher a football position?;NO
+34;general;;;salmon;Is salmon pork?;NO
+35;general;;;Miami;Is Miami in Washington State?;NO
+36;general;;;ice;Is ice hot?;NO
+37;general;;;spoon;Is a spoon an animal?;NO
+38;general;;;Friday;Is Friday a month?;NO
+39;general;;;New York;Is New York in Poland?;NO
+40;general;;;ear;Is the ear part of the arm?;NO
+41;general;;;parrot;Is a parrot a cat?;NO
+42;general;;;boat;Is a boat a car?;NO
+43;general;;;guitar;Is the guitar a percussion instrument?;NO
+44;general;;;Boston;Is Boston in Kansas?;NO
+45;general;;;Toronto;Is Toronto in Belgium?;NO
+46;general;;;rice;Is rice a dairy product?;NO
+47;general;;;goalkeeper;Is goalkeeper a volleyball position?;NO
+48;general;;;tuna;Is tuna deer meat?;NO
